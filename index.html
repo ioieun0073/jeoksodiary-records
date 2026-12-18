@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>적소일기 관찬사료(조선왕조실록) 출전 목록</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Montserrat', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background-color: #ffffff;
+      color: #333333;
+      line-height: 1.7;
+      padding: 16px 16px 28px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    /* 검색 바 */
+    .search-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .search-bar label {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #333333;
+    }
+    .search-bar input {
+      width: 230px;
+      height: 35px;
+      padding: 0 11px;
+      border: 1px solid #cccccc;
+      border-radius: 2px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: #333333;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .search-bar input:focus {
+      border-color: #1b4557;
+    }
+    /* 테이블 영역 */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+    }
+    thead th {
+      padding: 12px 14px;
+      font-weight: 700;
+      color: #222222;
+      border-bottom: 1.5px solid #444444;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    thead th:hover {
+      background-color: #f9fafb;
+    }
+    thead th .sort-icon {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 10px;
+      color: #b0b0b0;
+      vertical-align: middle;
+    }
+    thead th.sort-asc .sort-icon,
+    thead th.sort-desc .sort-icon {
+      color: #1b4557;
+    }
+    th.col-source {
+      width: 24%;
+      min-width: 110px;
+    }
+    th.col-citation {
+      width: 76%;
+      min-width: 260px;
+    }
+    tbody tr {
+      border-bottom: 1px solid #eeeeee;
+      transition: background-color 0.12s ease;
+    }
+    tbody tr:hover {
+      background-color: #f7faf8;
+    }
+    tbody td {
+      padding: 13px 14px;
+      color: #666666;
+      font-weight: 400;
+      vertical-align: middle;
+    }
+    .ext-link {
+      color: #666666;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .ext-link:hover {
+      color: #1b4557;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .globe-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: #666666;
+      transition: color 0.15s ease;
+    }
+    .ext-link:hover .globe-badge {
+      color: #387b5b;
+    }
+    .empty-row td {
+      text-align: center;
+      padding: 28px 14px;
+      color: #888888;
+    }
+    @media (max-width: 640px) {
+      .search-bar input {
+        width: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="search-bar">
+      <label for="searchInput">찾기:</label>
+      <input type="text" id="searchInput" placeholder="실록명, 출전 검색..." autocomplete="off" />
+    </div>
+
+    <div class="table-container">
+      <table id="refTable">
+        <thead>
+          <tr>
+            <th class="col-source" data-key="source">사료명 <span class="sort-icon">▲▼</span></th>
+            <th class="col-citation" data-key="citation">출전 <span class="sort-icon">▲▼</span></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const rawData = [
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권110, 44년 2월 7일조",
+    "order": 0,
+    "url": "https://sillok.history.go.kr/id/kua_14402007_001"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권110, 44년 5월 8일조",
+    "order": 1,
+    "url": "https://sillok.history.go.kr/id/kua_14405008_001"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권110·111, 유고 권8",
+    "order": 2,
+    "url": "https://sillok.history.go.kr/id/kua_14405010_003"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권110, 44년 5월 11일조",
+    "order": 3,
+    "url": "https://sillok.history.go.kr/id/kua_14405011_001"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권110, 44년 5월 11일조",
+    "order": 4,
+    "url": "https://sillok.history.go.kr/id/kua_14405011_002"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권110, 44년 5월 12일조",
+    "order": 5,
+    "url": "https://sillok.history.go.kr/id/kua_14405012_001"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권110, 44년 5월 26일조",
+    "order": 6,
+    "url": "https://sillok.history.go.kr/id/kua_14405026_001"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권110, 44년 6월 11일조",
+    "order": 7,
+    "url": "https://sillok.history.go.kr/id/kua_14406011_001"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권110, 44년 6월 12일조",
+    "order": 8,
+    "url": "https://sillok.history.go.kr/id/kua_14406012_004"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권110, 44년 6월 14일조",
+    "order": 9,
+    "url": "https://sillok.history.go.kr/id/kua_14406014_002"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권111, 44년 7월 6일조",
+    "order": 10,
+    "url": "https://sillok.history.go.kr/id/kua_14407006_002"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권112, 45년 2월 29일조",
+    "order": 11,
+    "url": "https://sillok.history.go.kr/id/kua_14502029_002"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권112, 45년 3월 10일조",
+    "order": 12,
+    "url": "https://sillok.history.go.kr/id/kua_14503010_001"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권115, 46년 6월 18일조",
+    "order": 13,
+    "url": "https://sillok.history.go.kr/id/kua_14606018_001"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권117, 47년 7월 29일조",
+    "order": 14,
+    "url": "https://sillok.history.go.kr/id/wua_14707029_002"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권120, 49년 5월 12일조",
+    "order": 15,
+    "url": "https://sillok.history.go.kr/id/kua_14905012_002"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권120, 49년 5월 25일조",
+    "order": 16,
+    "url": "https://sillok.history.go.kr/id/kua_14905025_001"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권121, 49년 11월 13일조",
+    "order": 17,
+    "url": "https://sillok.history.go.kr/id/kua_14911013_002"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권122, 유고 권1·8, 묘갈비문",
+    "order": 18,
+    "url": "https://sillok.history.go.kr/id/kua_15005011_001"
+  },
+  {
+    "source": "영조실록",
+    "citation": "영조실록 권126, 유고 권1 변무록",
+    "order": 19,
+    "url": "https://sillok.history.go.kr/id/kua_15112006_002"
+  },
+  {
+    "source": "정조실록",
+    "citation": "정조실록 권1, 즉위년 3월 21일조",
+    "order": 20,
+    "url": "https://sillok.history.go.kr/id/kva_10003021_002"
+  },
+  {
+    "source": "정조실록",
+    "citation": "정조실록 권1, 즉위년 3월 30일조",
+    "order": 21,
+    "url": "https://sillok.history.go.kr/id/kva_10003030_003"
+  },
+  {
+    "source": "정조실록",
+    "citation": "정조실록 권1, 유고 권8 병신상소조",
+    "order": 22,
+    "url": "https://sillok.history.go.kr/id/kva_10004001_002"
+  },
+  {
+    "source": "정조실록",
+    "citation": "정조실록 권2, 유고 권1 변무록",
+    "order": 23,
+    "url": "https://sillok.history.go.kr/id/kva_10010009_003"
+  },
+  {
+    "source": "정조실록",
+    "citation": "정조실록 권5, 유고 권1, 묘갈비문",
+    "order": 24,
+    "url": "https://sillok.history.go.kr/id/kva_10206002_002"
+  },
+  {
+    "source": "정조실록",
+    "citation": "정조실록 권6, 2년 7월 1일조",
+    "order": 25,
+    "url": "https://sillok.history.go.kr/id/kva_10207001_003"
+  },
+  {
+    "source": "정조실록",
+    "citation": "정조실록 권11, 유고 권1 변무록",
+    "order": 26,
+    "url": "https://sillok.history.go.kr/id/kva_10504018_005"
+  },
+  {
+    "source": "정조실록",
+    "citation": "정조실록 권11, 5년 4월 29일조",
+    "order": 27,
+    "url": "https://sillok.history.go.kr/id/kva_10504029_002"
+  },
+  {
+    "source": "정조실록",
+    "citation": "정조실록 권11, 5년 4월 29일조",
+    "order": 28,
+    "url": "https://sillok.history.go.kr/id/kva_10504029_003"
+  },
+  {
+    "source": "정조실록",
+    "citation": "정조실록 권11, 5년 5월 3일조",
+    "order": 29,
+    "url": "https://sillok.history.go.kr/id/kva_10505003_001"
+  },
+  {
+    "source": "정조실록",
+    "citation": "정조실록 권49, 22년 8월 8일조",
+    "order": 30,
+    "url": "https://sillok.history.go.kr/id/kva_12208008_003"
+  }
+];
+
+    let currentSort = { key: null, dir: 'asc' };
+    let searchQuery = '';
+
+    const globeSvg = `
+      <span class="globe-badge" title="한국사DB 원문 새 창 열기">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+          <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm5.78 7h-2.55a12.7 12.7 0 0 0-1.12-4.63A6.52 6.52 0 0 1 13.78 7zM8 1.54c.83 1.07 1.53 2.95 1.72 5.46H6.28C6.47 4.49 7.17 2.61 8 1.54zM5.89 2.37A12.7 12.7 0 0 0 4.77 7H2.22a6.52 6.52 0 0 1 3.67-4.63zM2.22 9h2.55c.2 1.75.6 3.35 1.12 4.63A6.52 6.52 0 0 1 2.22 9zm5.78 5.46c-.83-1.07-1.53-2.95-1.72-5.46h3.44c-.19 2.51-.89 4.39-1.72 5.46zm2.11-.83c.52-1.28.92-2.88 1.12-4.63h2.55a6.52 6.52 0 0 1-3.67 4.63z"/>
+        </svg>
+      </span>
+    `;
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('tableBody');
+      const q = searchQuery.trim().toLowerCase();
+
+      let filtered = rawData.filter(item => {
+        if (!q) return true;
+        return (
+          item.source.toLowerCase().includes(q) ||
+          item.citation.toLowerCase().includes(q)
+        );
+      });
+
+      if (currentSort.key) {
+        const key = currentSort.key;
+        const mult = currentSort.dir === 'asc' ? 1 : -1;
+        filtered = [...filtered].sort((a, b) => a[key].localeCompare(b[key], 'ko') * mult);
+      } else {
+        filtered = [...filtered].sort((a, b) => a.order - b.order);
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr class="empty-row"><td colspan="2">검색어와 일치하는 사료가 없습니다.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr>
+          <td class="col-source">${escapeHtml(item.source)}</td>
+          <td class="col-citation">
+            <a class="ext-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+              <span>${escapeHtml(item.citation)}</span>${globeSvg}
+            </a>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderTable();
+    });
+
+    document.querySelectorAll('#refTable thead th').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.key;
+        if (currentSort.key === key) {
+          currentSort.dir = currentSort.dir === 'asc' ? 'desc' : 'asc';
+        } else {
+          currentSort.key = key;
+          currentSort.dir = 'asc';
+        }
+
+        document.querySelectorAll('#refTable thead th').forEach(el => {
+          el.classList.remove('sort-asc', 'sort-desc');
+          el.querySelector('.sort-icon').textContent = '▲▼';
+        });
+
+        th.classList.add(currentSort.dir === 'asc' ? 'sort-asc' : 'sort-desc');
+        th.querySelector('.sort-icon').textContent = currentSort.dir === 'asc' ? '▲' : '▼';
+
+        renderTable();
+      });
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>
